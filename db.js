@@ -88,6 +88,7 @@ const TRANSLATIONS = {
     'contact.website': 'Website', 'contact.social': 'Social',
     'hours.closed': 'Gesloten', 'hours.today': '(vandaag)',
     'price.unit': 'uur', 'price.loading': 'Laden...',
+    'map.route': 'Route plannen →',
     'gallery.tag': 'Sfeer & locatie', 'gallery.title': 'Beleef<br>Freezone',
     'gallery.desc': 'Een kijkje achter de deur. Zeven pooltafels, darthoek en het beste biermenu van Leeuwarden.',
   },
@@ -135,6 +136,7 @@ const TRANSLATIONS = {
     'contact.website': 'Website', 'contact.social': 'Social',
     'hours.closed': 'Closed', 'hours.today': '(today)',
     'price.unit': 'hr', 'price.loading': 'Loading...',
+    'map.route': 'Get directions →',
     'gallery.tag': 'Atmosphere & location', 'gallery.title': 'Experience<br>Freezone',
     'gallery.desc': 'A look behind the door. Seven pool tables, darts corner and the best beer menu in Leeuwarden.',
   }
