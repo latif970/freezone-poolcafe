@@ -1,0 +1,19 @@
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude internal
+.claude/
+
+# Editor folders
+.vscode/
+.idea/
+
+# Original WhatsApp photos (already copied to images/ with clean names)
+WhatsApp Image*
+
+# Unrelated files
+Modelfile
+chatbot.py
+behoefte.docx

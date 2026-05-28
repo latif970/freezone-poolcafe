@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freezone — Manager Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:  #b8f04a;
+      --dark:   #0d0d0d;
+      --mid:    #1a1a1a;
+      --card:   #222222;
+      --border: #2e2e2e;
+      --text:   #e8e8e8;
+      --muted:  #888888;
+      --white:  #ffffff;
+      --red:    #ff4444;
+      --yellow: #f0c84a;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body:    'Barlow', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--dark);
+      background-image: url('images/logo-wit.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(13,13,13,0.88);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body > * { position: relative; z-index: 1; }
+
+    /* ── LOGIN SCREEN ── */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 52px 48px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    .login-box img { height: 80px; filter: brightness(0) invert(1); margin-bottom: 24px; }
+    .login-box h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .login-box p { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .login-box input {
+      width: 100%;
+      background: var(--mid);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 14px 16px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .login-box input:focus { border-color: var(--green); }
+    .login-box button {
+      width: 100%;
+      background: var(--green);
+      color: var(--dark);
+      padding: 15px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .login-box button:hover { background: #d4ff5a; }
+    .login-error {
+      color: var(--red);
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* ── DASHBOARD ── */
+    #dashboard { display: none; min-height: 100vh; }
+
+    /* Topbar */
+    .topbar {
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 20px; }
+    .topbar-logo { height: 40px; filter: brightness(0) invert(1); }
+    .topbar-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .topbar-title span { color: var(--green); }
+    .topbar-right { display: flex; align-items: center; gap: 16px; }
+    .topbar-date { font-size: 13px; color: var(--muted); }
+    .logout-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 18px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .logout-btn:hover { border-color: var(--red); color: var(--red); }
+
+    /* Main content */
+    .dash-content { padding: 40px; }
+
+    /* Stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+      position: relative;
+    }
+    .stat-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--green);
+    }
+    .stat-box.red::before  { background: var(--red); }
+    .stat-box.yellow::before { background: var(--yellow); }
+    .stat-box.blue::before { background: #4ab8f0; }
+
+    .stat-box-num {
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-box-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Table availability */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .section-label span { color: var(--green); font-size: 14px; font-family: var(--font-body); font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: 10px; }
+
+    /* Filters */
+    .filters {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .filter-group { display: flex; flex-direction: column; gap: 6px; }
+    .filter-group label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .filter-group input,
+    .filter-group select {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      min-width: 160px;
+    }
+    .filter-group input:focus,
+    .filter-group select:focus { border-color: var(--green); }
+    .filter-actions { display: flex; gap: 10px; align-items: flex-end; margin-left: auto; }
+    .btn-sm {
+      padding: 10px 20px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-green { background: var(--green); color: var(--dark); }
+    .btn-green:hover { background: #d4ff5a; }
+    .btn-outline {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+    /* Reservations table */
+    .res-table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    table.res-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .res-table th {
+      background: var(--mid);
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    .res-table th:hover { color: var(--green); }
+    .res-table th.sorted { color: var(--green); }
+    .res-table td {
+      padding: 14px 18px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .res-table tr:last-child td { border-bottom: none; }
+    .res-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      text-transform: uppercase;
+    }
+    .badge-green { background: rgba(184,240,74,0.15); color: var(--green); }
+    .badge-yellow { background: rgba(240,200,74,0.15); color: var(--yellow); }
+    .badge-red { background: rgba(255,68,68,0.12); color: var(--red); }
+
+    .tafel-chip {
+      background: var(--green);
+      color: var(--dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      letter-spacing: 1px;
+    }
+
+    .del-btn {
+      background: none;
+      border: 1px solid #3a2020;
+      color: var(--red);
+      font-size: 11px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: all 0.2s;
+    }
+    .del-btn:hover { background: rgba(255,68,68,0.1); }
+
+    .empty-row td {
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+      padding: 40px;
+    }
+
+    /* Timeline view */
+    .timeline {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+    .timeline-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .slot {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .slot-time { color: var(--muted); font-size: 11px; margin-bottom: 4px; }
+    .slot-count {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--white);
+    }
+    .slot.busy .slot-count { color: var(--yellow); }
+    .slot.full .slot-count { color: var(--red); }
+    .slot-label { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    /* Table availability grid */
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .table-cell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px 10px;
+      text-align: center;
+    }
+    .table-cell.taken { border-color: #3a2020; background: rgba(255,68,68,0.06); }
+    .table-cell.available { border-color: rgba(184,240,74,0.3); }
+    .table-cell-num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--white);
+    }
+    .table-cell.taken .table-cell-num { color: var(--red); }
+    .table-cell.available .table-cell-num { color: var(--green); }
+    .table-cell-label { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* Result count */
+    .result-count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .result-count strong { color: var(--white); }
+
+    @media (max-width: 900px) {
+      .dash-content { padding: 20px; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .topbar { padding: 12px 20px; }
+      .tables-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <img src="images/logo-wit.png" alt="Freezone" />
+      <h2>Manager <span style="color:var(--green)">Login</span></h2>
+      <p>Voer het wachtwoord in om het dashboard te openen.</p>
+      <input type="password" id="pwInput" placeholder="Wachtwoord" />
+      <button onclick="doLogin()">Inloggen →</button>
+      <p class="login-error" id="loginError">Onjuist wachtwoord. Probeer opnieuw.</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+
+    <div class="topbar">
+      <div class="topbar-left">
+        <img src="images/logo-wit.png" alt="Freezone" class="topbar-logo" />
+        <div class="topbar-title">Manager <span>Dashboard</span></div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbarDate"></span>
+        <button class="logout-btn" onclick="doLogout()">Uitloggen</button>
+      </div>
+    </div>
+
+    <div class="dash-content">
+
+      <!-- STATS -->
+      <div class="stats-row" id="statsRow"></div>
+
+      <!-- TABLE AVAILABILITY TODAY -->
+      <div class="section-header">
+        <div class="section-label">Tafels vandaag <span id="availSubtitle"></span></div>
+      </div>
+      <div class="tables-grid" id="tablesGrid"></div>
+
+      <!-- TIMELINE -->
+      <div class="timeline">
+        <div class="section-label">Bezetting per tijdslot <span style="color:var(--muted);font-size:13px;font-family:var(--font-body);font-weight:400;letter-spacing:0;text-transform:none;margin-left:10px;" id="timelineDate"></span></div>
+        <div class="timeline-slots" id="timelineSlots"></div>
+      </div>
+
+      <!-- ALL RESERVATIONS -->
+      <div class="section-header">
+        <div class="section-label">Alle reserveringen</div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label>Datum</label>
+          <input type="date" id="filterDate" />
+        </div>
+        <div class="filter-group">
+          <label>Zoek op naam / e-mail</label>
+          <input type="text" id="filterSearch" placeholder="Jan de Vries..." />
+        </div>
+        <div class="filter-group">
+          <label>Tafel</label>
+          <select id="filterTable">
+            <option value="">Alle tafels</option>
+            <option>1</option><option>2</option><option>3</option>
+            <option>4</option><option>5</option><option>6</option><option>7</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button class="btn-sm btn-outline" onclick="resetFilters()">Reset</button>
+          <button class="btn-sm btn-green" onclick="exportCSV()">↓ Exporteer CSV</button>
+        </div>
+      </div>
+
+      <p class="result-count" id="resultCount"></p>
+
+      <div class="res-table-wrap">
+        <table class="res-table">
+          <thead>
+            <tr>
+              <th onclick="sortBy('date')">Datum</th>
+              <th onclick="sortBy('time')">Tijd</th>
+              <th onclick="sortBy('firstName')">Naam</th>
+              <th>E-mail</th>
+              <th>Telefoon</th>
+              <th onclick="sortBy('duur')">Duur</th>
+              <th onclick="sortBy('spelers')">Spelers</th>
+              <th onclick="sortBy('tafel')">Tafel</th>
+              <th>Opmerkingen</th>
+              <th>Acties</th>
+            </tr>
+          </thead>
+          <tbody id="resTableBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="db.js"></script>
+  <script>
+    const MANAGER_PASSWORD = 'freezone2026';
+
+    // cached data — fetched once per renderAll() call
+    let _allData = [];
+
+    // ── LOGIN ─────────────────────────────────────────────────
+    function doLogin() {
+      const pw = document.getElementById('pwInput').value;
+      if (pw === MANAGER_PASSWORD) {
+        sessionStorage.setItem('fz_admin', '1');
+        showDashboard();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+        document.getElementById('pwInput').value = '';
+        document.getElementById('pwInput').focus();
+      }
+    }
+    document.getElementById('pwInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLogin();
+    });
+
+    function doLogout() {
+      sessionStorage.removeItem('fz_admin');
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('pwInput').value = '';
+    }
+
+    // ── SORT ──────────────────────────────────────────────────
+    let sortField = 'date', sortDir = 1;
+    function sortBy(field) {
+      if (sortField === field) sortDir *= -1;
+      else { sortField = field; sortDir = 1; }
+      renderTable();
+    }
+
+    // ── FILTERS ───────────────────────────────────────────────
+    function resetFilters() {
+      document.getElementById('filterDate').value   = '';
+      document.getElementById('filterSearch').value = '';
+      document.getElementById('filterTable').value  = '';
+      renderAll();
+    }
+    document.getElementById('filterDate').addEventListener('input', renderAll);
+    document.getElementById('filterSearch').addEventListener('input', renderAll);
+    document.getElementById('filterTable').addEventListener('change', renderAll);
+
+    // ── HELPERS ───────────────────────────────────────────────
+    function fmtDate(str) {
+      if (!str) return '—';
+      const [y, m, d] = str.split('-');
+      return `${d}-${m}-${y}`;
+    }
+    const todayStr = () => new Date().toISOString().split('T')[0];
+    const isToday    = s => s === todayStr();
+    const isUpcoming = s => s >  todayStr();
+
+    // ── STATS ─────────────────────────────────────────────────
+    function renderStats() {
+      const todayS  = todayStr();
+      const todayR  = _allData.filter(r => r.date === todayS && !r.cancelled);
+      const upcomR  = _allData.filter(r => r.date > todayS   && !r.cancelled);
+      const booked  = new Set(todayR.filter(r => r.tafel).map(r => r.tafel)).size;
+      const free    = 7 - booked;
+
+      document.getElementById('statsRow').innerHTML = `
+        <div class="stat-box">
+          <div class="stat-box-num">${todayR.length}</div>
+          <div class="stat-box-label">Reserveringen vandaag</div>
+        </div>
+        <div class="stat-box yellow">
+          <div class="stat-box-num">${upcomR.length}</div>
+          <div class="stat-box-label">Aankomende reserveringen</div>
+        </div>
+        <div class="stat-box ${free === 0 ? 'red' : ''}">
+          <div class="stat-box-num">${free}</div>
+          <div class="stat-box-label">Tafels nog vrij vandaag</div>
+        </div>
+        <div class="stat-box blue">
+          <div class="stat-box-num">${_allData.filter(r => !r.cancelled).length}</div>
+          <div class="stat-box-label">Totaal alle reserveringen</div>
+        </div>`;
+    }
+
+    // ── TABLE GRID ────────────────────────────────────────────
+    function renderTableGrid() {
+      const todayS = todayStr();
+      const booked = new Set(
+        _allData.filter(r => r.date === todayS && r.tafel && !r.cancelled).map(r => r.tafel)
+      );
+      const free = 7 - booked.size;
+      document.getElementById('availSubtitle').textContent = `— ${free} vrij, ${booked.size} bezet`;
+      const grid = document.getElementById('tablesGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 7; i++) {
+        const taken = booked.has(i);
+        const cell  = document.createElement('div');
+        cell.className = 'table-cell ' + (taken ? 'taken' : 'available');
+        cell.innerHTML = `<div class="table-cell-num">${i}</div>
+          <div class="table-cell-label">${taken ? 'Bezet' : 'Vrij'}</div>`;
+        grid.appendChild(cell);
+      }
+    }
+
+    // ── TIMELINE ──────────────────────────────────────────────
+    function renderTimeline() {
+      const todayS = todayStr();
+      const today  = _allData.filter(r => r.date === todayS && !r.cancelled);
+      document.getElementById('timelineDate').textContent = fmtDate(todayS);
+      const wrap = document.getElementById('timelineSlots');
+      wrap.innerHTML = '';
+      DB.timeSlots.forEach(slot => {
+        const count = today.filter(r => r.time === slot).length;
+        const cls   = count >= 7 ? 'full' : count >= 4 ? 'busy' : '';
+        const div   = document.createElement('div');
+        div.className = 'slot ' + cls;
+        div.innerHTML = `
+          <div class="slot-time">${slot}</div>
+          <div class="slot-count">${count}</div>
+          <div class="slot-label">${count === 0 ? 'Leeg' : count === 1 ? '1 tafel' : count + ' tafels'}</div>`;
+        wrap.appendChild(div);
+      });
+    }
+
+    // ── RESERVATIONS TABLE ────────────────────────────────────
+    function getFiltered() {
+      const dateF   = document.getElementById('filterDate').value;
+      const searchF = document.getElementById('filterSearch').value.toLowerCase();
+      const tableF  = document.getElementById('filterTable').value;
+
+      let rows = _allData.slice();
+      if (dateF)   rows = rows.filter(r => r.date === dateF);
+      if (searchF) rows = rows.filter(r =>
+        (r.firstName + ' ' + r.lastName).toLowerCase().includes(searchF) ||
+        (r.email || '').toLowerCase().includes(searchF));
+      if (tableF)  rows = rows.filter(r => String(r.tafel) === tableF);
+
+      rows.sort((a, b) => {
+        const va = a[sortField] ?? '', vb = b[sortField] ?? '';
+        return (typeof va === 'number' ? va - vb : String(va).localeCompare(String(vb))) * sortDir;
+      });
+      return rows;
+    }
+
+    function renderTable() {
+      const rows = getFiltered();
+      const body = document.getElementById('resTableBody');
+      document.getElementById('resultCount').innerHTML =
+        `<strong>${rows.length}</strong> reservering${rows.length !== 1 ? 'en' : ''} gevonden`;
+
+      if (!rows.length) {
+        body.innerHTML = '<tr class="empty-row"><td colspan="10">Geen reserveringen gevonden.</td></tr>';
+        return;
+      }
+      body.innerHTML = '';
+      rows.forEach(r => {
+        const badge = isToday(r.date)
+          ? '<span class="badge badge-green" style="margin-left:6px">Vandaag</span>'
+          : isUpcoming(r.date)
+            ? '<span class="badge badge-yellow" style="margin-left:6px">Aankomend</span>'
+            : '<span class="badge badge-red" style="margin-left:6px">Verleden</span>';
+        const cancelledStyle = r.cancelled ? 'opacity:0.4;text-decoration:line-through;' : '';
+        const tr = document.createElement('tr');
+        tr.style = cancelledStyle;
+        tr.innerHTML = `
+          <td>${fmtDate(r.date)} ${badge}${r.cancelled ? ' <span class="badge badge-red">Geannuleerd</span>' : ''}</td>
+          <td><strong style="color:var(--white)">${r.time || '—'}</strong></td>
+          <td><strong style="color:var(--white)">${r.firstName} ${r.lastName}</strong></td>
+          <td><a href="mailto:${r.email}" style="color:var(--muted)">${r.email || '—'}</a></td>
+          <td style="color:var(--muted)">${r.phone || '—'}</td>
+          <td style="color:var(--muted)">${r.duur || '—'}</td>
+          <td style="color:var(--muted)">${r.spelers || '—'}</td>
+          <td>${r.tafel ? `<span class="tafel-chip">Tafel ${r.tafel}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
+          <td style="color:var(--muted);max-width:180px;font-size:13px">${r.remarks || '—'}</td>
+          <td><button class="del-btn" onclick="deleteRes(${r.id})">✕ Verwijder</button></td>`;
+        body.appendChild(tr);
+      });
+    }
+
+    async function deleteRes(id) {
+      if (confirm('Reservering verwijderen? Dit kan niet ongedaan worden gemaakt.')) {
+        await ReservationDB.delete(id);
+        await renderAll();
+      }
+    }
+
+    // ── EXPORT CSV ────────────────────────────────────────────
+    function exportCSV() {
+      const rows = getFiltered();
+      if (!rows.length) { alert('Geen reserveringen om te exporteren.'); return; }
+      const headers = ['Datum','Tijd','Voornaam','Achternaam','E-mail','Telefoon','Duur','Spelers','Tafel','Opmerkingen','Status','Aangemeld op'];
+      const lines = [
+        headers.join(';'),
+        ...rows.map(r => [
+          r.date, r.time, r.firstName, r.lastName, r.email, r.phone,
+          r.duur, r.spelers, r.tafel || '', r.remarks || '',
+          r.cancelled ? 'Geannuleerd' : 'Actief',
+          r.createdAt ? new Date(r.createdAt).toLocaleString('nl-NL') : ''
+        ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'))
+      ];
+      const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `freezone-reserveringen-${todayStr()}.csv`;
+      a.click();
+    }
+
+    // ── RENDER ALL ────────────────────────────────────────────
+    async function renderAll() {
+      _allData = await ReservationDB.getAll();
+      renderStats();
+      renderTableGrid();
+      renderTimeline();
+      renderTable();
+    }
+
+    // ── SHOW DASHBOARD ────────────────────────────────────────
+    function showDashboard() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('dashboard').style.display  = 'block';
+      document.getElementById('topbarDate').textContent   =
+        new Date().toLocaleDateString('nl-NL', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+      document.getElementById('filterDate').value = todayStr();
+      renderAll();
+    }
+
+    if (sessionStorage.getItem('fz_admin') === '1') showDashboard();
+  </script>
+</body>
+</html>

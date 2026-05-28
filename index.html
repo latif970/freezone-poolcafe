@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freezone Pool Café — Pool, Bier & Darts in Leeuwarden</title>
+  <meta name="description" content="Leeuwarden's finest pool café. 7 professionele pooltafels, 75+ speciaalbieren en een darthoek. Reserveer online — Grote Hoogstraat 24." />
+  <meta name="keywords" content="pool café leeuwarden, pooltafel reserveren, speciaalbier leeuwarden, darts leeuwarden, freezone" />
+  <meta name="author" content="Freezone Pool Café" />
+  <meta property="og:title" content="Freezone Pool Café Leeuwarden" />
+  <meta property="og:description" content="7 pooltafels · 75+ bieren · Darthoek. Reserveer jouw tafel online." />
+  <meta property="og:image" content="images/hero-bg.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="images/weblogo-1.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#home" class="logo"><img src="images/logo-wit.png" alt="Freezone Pool Café" class="logo-img" /></a>
+    <ul class="nav-links">
+      <li><a href="#activiteiten" data-i18n="nav.activities">Activiteiten</a></li>
+      <li><a href="#fotos"         data-i18n="nav.photos">Foto's</a></li>
+      <li><a href="#sport"         data-i18n="nav.sport">Sport</a></li>
+      <li><a href="#tarieven"     data-i18n="nav.pricing">Tarieven</a></li>
+      <li><a href="#bieren"       data-i18n="nav.beers">Bieren</a></li>
+      <li><a href="#info"         data-i18n="nav.info">Info</a></li>
+      <li><a href="#reservering"  data-i18n="nav.reserve" class="nav-cta">Reserveer</a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="nl">NL</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="hero-eyebrow">📍 Grote Hoogstraat 24 · Leeuwarden</p>
+      <div class="hero-trio" role="heading" aria-level="1">
+        <div class="trio-row">
+          <span class="trio-word">Pool.</span>
+          <img src="images/photo-13.jpeg" alt="Pooltafels bij Freezone" class="trio-img" />
+        </div>
+        <div class="trio-row">
+          <span class="trio-word accent" data-i18n="hero.bier">Bier.</span>
+          <img src="images/photo-12.jpeg" alt="Speciaalbier bij Freezone" class="trio-img" />
+        </div>
+        <div class="trio-row">
+          <span class="trio-word">Darts.</span>
+          <img src="images/photo-07.jpeg" alt="Dartbord bij Freezone" class="trio-img" />
+        </div>
+      </div>
+      <p class="hero-desc" data-i18n="hero.desc">Leeuwarden's finest pool café. Zeven professionele tafels, meer dan 75 speciaalbieren en een darthoek voor echte liefhebbers.</p>
+      <div class="hero-btns">
+        <a href="#reservering" class="btn-primary"   data-i18n="hero.btn1">Reserveer een tafel</a>
+        <a href="#activiteiten" class="btn-secondary" data-i18n="hero.btn2">Ontdek meer</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-cards" id="statCards"></div>
+      <div class="open-badge">
+        <div class="open-dot"></div>
+        <div class="open-text">
+          <strong id="todayLabel" data-i18n="hero.today">Vandaag open</strong>
+          <span id="todayHours">Laden...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITEITEN -->
+  <section class="activities section" id="activiteiten">
+    <span class="section-tag" data-i18n="act.tag">Wat we bieden</span>
+    <h2 class="section-title" data-i18n-html="act.title">Alles voor een<br>goede avond</h2>
+    <div class="activities-grid" id="activitiesGrid"></div>
+  </section>
+
+  <!-- FOTO GALERIJ -->
+  <section class="gallery-section section" id="fotos">
+    <span class="section-tag" data-i18n="gallery.tag">Sfeer & locatie</span>
+    <h2 class="section-title" data-i18n-html="gallery.title">Beleef<br>Freezone</h2>
+    <p class="section-desc" data-i18n="gallery.desc">Een kijkje achter de deur. Zeven pooltafels, darthoek en het beste biermenu van Leeuwarden.</p>
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lb-close" id="lbClose">✕</button>
+      <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+      <img class="lb-img" id="lbImg" src="" alt="Freezone" />
+      <button class="lb-nav lb-next" id="lbNext">›</button>
+      <div class="lb-counter" id="lbCounter"></div>
+    </div>
+  </section>
+
+  <!-- SPORT LIVE -->
+  <section class="sport-section section" id="sport">
+    <div class="sport-header">
+      <div class="sport-header-text">
+        <span class="section-tag" data-i18n="sport.tag">Live op de schermen</span>
+        <h2 class="section-title" data-i18n-html="sport.title">Vandaag<br>live</h2>
+        <p class="section-desc" data-i18n="sport.desc">Kijk mee op onze grote schermen met een koud biertje erbij.</p>
+      </div>
+      <div class="sport-header-photo">
+        <img src="images/photo-09.jpeg" alt="Sports lounge Freezone" />
+      </div>
+    </div>
+    <div class="sport-tabs" id="sportTabs">
+      <button class="sport-tab active" data-day="0" data-i18n="sport.today">Vandaag</button>
+      <button class="sport-tab" data-day="1" data-i18n="sport.tomorrow">Morgen</button>
+      <button class="sport-tab" data-day="7" data-i18n="sport.week">Deze week</button>
+    </div>
+    <div class="matches-grid" id="matchesGrid">
+      <div class="matches-loading">⚽ Wedstrijden laden...</div>
+    </div>
+  </section>
+
+  <!-- TARIEVEN -->
+  <section class="section" id="tarieven">
+    <span class="section-tag" data-i18n="price.tag">Pooltarieven</span>
+    <h2 class="section-title" data-i18n-html="price.title">Eerlijke<br>prijzen</h2>
+    <p class="section-desc" data-i18n="price.desc">Geen verrassingen. Duidelijke tarieven per uur voor een pooltafel.</p>
+    <div class="tarieven-grid" id="tarievenGrid"></div>
+  </section>
+
+  <!-- BIEREN -->
+  <section class="beers section" id="bieren">
+    <span class="section-tag" data-i18n="beer.tag">Biermenu</span>
+    <h2 class="section-title" data-i18n-html="beer.title">75+ bieren<br>wereldwijd</h2>
+    <p class="section-desc" data-i18n="beer.desc">Van Nederlandse klassiekers tot Amerikaanse craft brouwerijen.</p>
+    <div class="beer-marquee"><div class="beer-track" id="beerTrack"></div></div>
+    <div class="beer-grid" id="beerGrid"></div>
+  </section>
+
+  <!-- INFO -->
+  <section class="section" id="info">
+    <span class="section-tag" data-i18n="info.tag">Info & Contact</span>
+    <h2 class="section-title" data-i18n="info.title">Kom langs</h2>
+    <div class="hours-grid">
+      <table class="hours-table" id="hoursTable"></table>
+      <div class="contact-info" id="contactInfo"></div>
+    </div>
+  </section>
+
+  <!-- RESERVERING -->
+  <section class="reservation section" id="reservering">
+    <span class="section-tag" data-i18n="res.tag">Online reserveren</span>
+    <h2 class="section-title" data-i18n-html="res.title">Reserveer<br>je tafel</h2>
+    <div class="reservation-wrap">
+      <div class="reservation-info">
+        <p data-i18n="res.intro">Geen gedoe aan de deur. Reserveer je pooltafel online en kom zorgeloos genieten.</p>
+        <h3 data-i18n="res.h3a">Tarieven</h3>
+        <ul class="info-list" id="resInfoTarieven"></ul>
+        <h3 data-i18n="res.h3b">Reserveringsinfo</h3>
+        <ul class="info-list" id="resInfoExtra"></ul>
+      </div>
+      <div class="res-form-wrap">
+        <div class="form-title" data-i18n="form.title">Reserveringsformulier</div>
+        <form id="resForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="form.fname">Voornaam</label>
+              <input type="text" id="fNaam" data-i18n-ph="form.fname.ph" placeholder="Jan" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="form.lname">Achternaam</label>
+              <input type="text" id="lNaam" data-i18n-ph="form.lname.ph" placeholder="de Vries" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="form.email">E-mail</label>
+              <input type="email" id="email" placeholder="jan@email.nl" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="form.phone">Telefoon</label>
+              <input type="tel" id="phone" placeholder="06 12345678" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="form.date">Datum</label>
+              <input type="date" id="resDate" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="form.time">Aankomsttijd</label>
+              <select id="resTime" required>
+                <option value="" data-i18n="form.time.ph">Kies tijd...</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="form.dur">Speelduur</label>
+              <select id="resDuur" required>
+                <option value="" data-i18n="form.dur.ph">Kies duur...</option>
+                <option>1 uur</option>
+                <option>1,5 uur</option>
+                <option>2 uur</option>
+                <option>2,5 uur</option>
+                <option>3 uur</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="form.players">Aantal spelers</label>
+              <select id="resSpelers" required>
+                <option value="" data-i18n="form.players.ph">Kies...</option>
+                <option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="form.table">Kies een tafel (optioneel)</label>
+            <div class="table-select" id="tableSelect"></div>
+            <p class="table-hint" data-i18n="form.hint">Rood = al gereserveerd op dit tijdstip</p>
+          </div>
+          <div class="form-group">
+            <label data-i18n="form.remarks">Opmerkingen</label>
+            <textarea id="remarks" data-i18n-ph="form.remarks.ph" placeholder="Bijv. student (voor korting), of speciale wensen..."></textarea>
+          </div>
+          <div class="price-preview" id="pricePreview"></div>
+          <button type="submit" class="form-submit" data-i18n="form.submit">Bevestig reservering →</button>
+        </form>
+        <div class="success-msg" id="successMsg">
+          <h4 data-i18n="success.title">✓ Reservering ontvangen!</h4>
+          <p data-i18n="success.msg">We sturen een bevestiging naar je e-mailadres. Tot snel bij Freezone!</p>
+          <button class="btn-primary" data-i18n="success.btn" onclick="resetForm()" style="margin-top:16px;border:none;cursor:pointer;">Nieuwe reservering</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="images/logo-wit.png" alt="Freezone" class="footer-logo-img" /></div>
+      <p class="footer-desc" data-i18n="footer.desc">Leeuwarden's gezelligste pool café. Kom voor een potje pool, een goed biertje, of gewoon een leuke avond uit.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.nav">Navigatie</h4>
+      <a href="#activiteiten" data-i18n="nav.activities">Activiteiten</a>
+      <a href="#fotos"        data-i18n="nav.photos">Foto's</a>
+      <a href="#tarieven"     data-i18n="nav.pricing">Tarieven</a>
+      <a href="#bieren"       data-i18n="nav.beers">Bieren</a>
+      <a href="#info"         data-i18n="info.tag">Info & Contact</a>
+      <a href="#reservering"  data-i18n="res.reserve">Reserveren</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.contact">Contact</h4>
+      <p>Grote Hoogstraat 24</p>
+      <p>8911 HB Leeuwarden</p>
+      <a href="tel:+31582155316">058 215 5316</a>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram @freezonepoolcafe</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copy">© 2026 Poolcafé Freezone Leeuwarden</span>
+    <span>KvK 01137411</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

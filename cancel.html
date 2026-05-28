@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservering annuleren — Freezone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:  #b8f04a;
+      --dark:   #0d0d0d;
+      --mid:    #1a1a1a;
+      --card:   #222222;
+      --border: #2e2e2e;
+      --text:   #e8e8e8;
+      --muted:  #888888;
+      --white:  #ffffff;
+      --red:    #ff4444;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body:    'Barlow', sans-serif;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: var(--dark);
+      background-image: url('images/logo-wit.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(13,13,13,0.88);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      padding: 24px;
+    }
+    .logo-link { display: block; margin-bottom: 32px; text-align: center; }
+    .logo-link img { height: 72px; filter: brightness(0) invert(1); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 48px 44px;
+      text-align: center;
+    }
+    .card-icon { font-size: 52px; margin-bottom: 16px; display: block; }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .sub { color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 32px; }
+
+    .res-details {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      padding: 24px;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { color: var(--muted); }
+    .detail-value { color: var(--white); font-weight: 500; }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 16px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 10px;
+    }
+    .btn-red  { background: var(--red);   color: var(--white); }
+    .btn-red:hover  { background: #ff6666; }
+    .btn-grey { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-grey:hover { border-color: var(--muted); color: var(--white); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* State panels */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Success */
+    .success-card { border-color: var(--green); }
+    .success-card h1 { color: var(--green); }
+
+    /* Error */
+    .error-card { border-color: var(--red); }
+    .error-card h1 { color: var(--red); }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--green); }
+
+    @media (max-width: 600px) {
+      .card { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="logo-link">
+      <img src="images/logo-wit.png" alt="Freezone Pool Café" />
+    </a>
+
+    <!-- CONFIRM PANEL -->
+    <div class="panel active" id="panelConfirm">
+      <div class="card">
+        <span class="card-icon">🎱</span>
+        <h1>Reservering annuleren</h1>
+        <p class="sub">Weet je zeker dat je de onderstaande reservering wilt annuleren?</p>
+        <div class="res-details" id="resDetails">
+          <div class="detail-row"><span class="detail-label">Laden...</span></div>
+        </div>
+        <button class="btn btn-red" id="confirmCancelBtn" onclick="doCancel()">Ja, annuleer mijn reservering</button>
+        <a href="index.html" class="btn btn-grey" style="display:block;text-align:center;text-decoration:none;padding:15px;font-family:var(--font-display);font-weight:900;font-size:16px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--border);color:var(--muted);transition:all 0.2s;">Nee, ga terug</a>
+      </div>
+    </div>
+
+    <!-- SUCCESS PANEL -->
+    <div class="panel" id="panelSuccess">
+      <div class="card success-card">
+        <span class="card-icon">✓</span>
+        <h1>Geannuleerd</h1>
+        <p class="sub">Je reservering is succesvol geannuleerd. We hopen je snel weer te zien bij Freezone!</p>
+        <a href="index.html" class="btn btn-grey" style="display:block;text-align:center;text-decoration:none;padding:15px;font-family:var(--font-display);font-weight:900;font-size:16px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--border);color:var(--muted);transition:all 0.2s;">Terug naar de website</a>
+      </div>
+    </div>
+
+    <!-- ALREADY CANCELLED PANEL -->
+    <div class="panel" id="panelAlready">
+      <div class="card">
+        <span class="card-icon">ℹ️</span>
+        <h1>Al geannuleerd</h1>
+        <p class="sub">Deze reservering is al eerder geannuleerd.</p>
+        <a href="index.html" class="btn btn-grey" style="display:block;text-align:center;text-decoration:none;padding:15px;font-family:var(--font-display);font-weight:900;font-size:16px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--border);color:var(--muted);transition:all 0.2s;">Terug naar de website</a>
+      </div>
+    </div>
+
+    <!-- NOT FOUND PANEL -->
+    <div class="panel" id="panelNotFound">
+      <div class="card error-card">
+        <span class="card-icon">✕</span>
+        <h1>Niet gevonden</h1>
+        <p class="sub">We konden je reservering niet vinden. Mogelijk is deze al verwijderd, of heb je de link geopend op een ander apparaat dan waarop je hebt gereserveerd.<br><br>Bel ons direct om te annuleren:</p>
+        <a href="tel:+31582155316" class="btn btn-grey" style="display:block;text-align:center;text-decoration:none;padding:15px;font-family:var(--font-display);font-weight:900;font-size:16px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--border);color:var(--muted);transition:all 0.2s;">📞 058 215 5316</a>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-link">← Terug naar Freezone</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="db.js"></script>
+  <script>
+    let currentRes = null;
+
+    function showPanel(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function fmtDate(str) {
+      if (!str) return '—';
+      const [y, m, d] = str.split('-');
+      return `${d}-${m}-${y}`;
+    }
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const id     = parseInt(params.get('id'));
+      const token  = params.get('token');
+
+      if (!id || !token) { showPanel('panelNotFound'); return; }
+
+      const res = await ReservationDB.getByToken(token);
+
+      if (!res || res.id !== id) { showPanel('panelNotFound'); return; }
+      if (res.cancelled)         { showPanel('panelAlready'); return; }
+
+      currentRes = res;
+
+      document.getElementById('resDetails').innerHTML = `
+        <div class="detail-row">
+          <span class="detail-label">Naam</span>
+          <span class="detail-value">${res.firstName} ${res.lastName}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Datum</span>
+          <span class="detail-value">${fmtDate(res.date)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Tijd</span>
+          <span class="detail-value">${res.time}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Duur</span>
+          <span class="detail-value">${res.duur}</span>
+        </div>
+        ${res.tafel ? `<div class="detail-row">
+          <span class="detail-label">Tafel</span>
+          <span class="detail-value">Tafel ${res.tafel}</span>
+        </div>` : ''}
+      `;
+    }
+
+    async function doCancel() {
+      if (!currentRes) return;
+
+      const btn = document.getElementById('confirmCancelBtn');
+      btn.disabled    = true;
+      btn.textContent = 'Annuleren...';
+
+      ReservationDB.cancel(currentRes.id);
+
+      // Send cancellation emails if EmailJS is configured
+      const cfg = EMAIL_CONFIG;
+      if (cfg.publicKey && cfg.publicKey !== 'YOUR_PUBLIC_KEY') {
+        try {
+          emailjs.init({ publicKey: cfg.publicKey });
+          const p = {
+            to_name:  `${currentRes.firstName} ${currentRes.lastName}`,
+            to_email: currentRes.email,
+            date:     fmtDate(currentRes.date),
+            time:     currentRes.time,
+            tafel:    currentRes.tafel ? `Tafel ${currentRes.tafel}` : '—'
+          };
+          await emailjs.send(cfg.serviceId, cfg.templateManager, {
+            ...p,
+            to_email: cfg.managerEmail,
+            subject:  `Annulering: ${p.to_name} — ${p.date} ${p.time}`
+          });
+          await emailjs.send(cfg.serviceId, cfg.templateCustomer, p);
+        } catch(e) {
+          console.warn('Email fout:', e);
+        }
+      }
+
+      showPanel('panelSuccess');
+    }
+
+    init();
+  </script>
+</body>
+</html>
